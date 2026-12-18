@@ -1,0 +1,169 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /Users/macbook/Documents/csa313/lab14-ai-qa/venv/bin/python3.14
+cachedir: .pytest_cache
+rootdir: /Users/macbook/Documents/csa313/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 50 items
+
+tests_ai_code_only/test_validators.py::test_is_valid_email_accepts[user@example.com] PASSED [  2%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_accepts[first.last@example.org] PASSED [  4%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_accepts[a@b] FAILED [  6%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_accepts[@] FAILED [  8%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_accepts[user@sub.test.com] PASSED [ 10%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_accepts[user@mytest.com] PASSED [ 12%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_accepts[user@test.com.mn] PASSED [ 14%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_accepts[user@TEST.COM] PASSED [ 16%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_accepts[user@test.co] PASSED [ 18%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_accepts[test.com@example.com] PASSED [ 20%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_accepts[user@@example.com] FAILED [ 22%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_rejects[] PASSED [ 24%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_rejects[userexample.com] PASSED [ 26%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_rejects[plain text] PASSED [ 28%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_rejects[ ] PASSED [ 30%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_rejects[user@test.com] PASSED [ 32%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_rejects[@test.com] PASSED [ 34%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_rejects[a@b@test.com] PASSED [ 36%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_blocked_domain_is_case_sensitive PASSED [ 38%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_trailing_whitespace_bypasses_domain_check PASSED [ 40%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_non_string_raises_type_error[None] PASSED [ 42%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_non_string_raises_type_error[123] PASSED [ 44%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_non_string_raises_type_error[4.5] PASSED [ 46%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_non_string_raises_type_error[bad_input3] FAILED [ 48%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_non_string_raises_type_error[a@b.com] PASSED [ 50%]
+tests_ai_code_only/test_validators.py::test_password_strength_weak_when_shorter_than_8[] PASSED [ 52%]
+tests_ai_code_only/test_validators.py::test_password_strength_weak_when_shorter_than_8[a] PASSED [ 54%]
+tests_ai_code_only/test_validators.py::test_password_strength_weak_when_shorter_than_8[1234567] PASSED [ 56%]
+tests_ai_code_only/test_validators.py::test_password_strength_weak_when_shorter_than_8[abc123] PASSED [ 58%]
+tests_ai_code_only/test_validators.py::test_password_strength_weak_when_shorter_than_8[Ab1!xyz] PASSED [ 60%]
+tests_ai_code_only/test_validators.py::test_password_strength_weak_when_shorter_than_8[       ] PASSED [ 62%]
+tests_ai_code_only/test_validators.py::test_password_strength_medium_when_single_character_class[abcdefgh] PASSED [ 64%]
+tests_ai_code_only/test_validators.py::test_password_strength_medium_when_single_character_class[12345678] PASSED [ 66%]
+tests_ai_code_only/test_validators.py::test_password_strength_medium_when_single_character_class[abcdefghijklmnop] PASSED [ 68%]
+tests_ai_code_only/test_validators.py::test_password_strength_medium_when_single_character_class[1234567890123] PASSED [ 70%]
+tests_ai_code_only/test_validators.py::test_password_strength_medium_when_single_character_class[!@#$%^&*] PASSED [ 72%]
+tests_ai_code_only/test_validators.py::test_password_strength_medium_when_single_character_class[        ] PASSED [ 74%]
+tests_ai_code_only/test_validators.py::test_password_strength_medium_when_single_character_class[ABCD EFGH] PASSED [ 76%]
+tests_ai_code_only/test_validators.py::test_password_strength_strong_with_letters_and_digits[abcdefg1] PASSED [ 78%]
+tests_ai_code_only/test_validators.py::test_password_strength_strong_with_letters_and_digits[1abcdefg] PASSED [ 80%]
+tests_ai_code_only/test_validators.py::test_password_strength_strong_with_letters_and_digits[Password123] PASSED [ 82%]
+tests_ai_code_only/test_validators.py::test_password_strength_strong_with_letters_and_digits[pass word 1] PASSED [ 84%]
+tests_ai_code_only/test_validators.py::test_password_strength_strong_with_letters_and_digits[abc12345!@#] PASSED [ 86%]
+tests_ai_code_only/test_validators.py::test_password_strength_strong_with_letters_and_digits[\u043f\u0430\u0440\u043e\u043b\u044c12] PASSED [ 88%]
+tests_ai_code_only/test_validators.py::test_password_strength_length_boundary PASSED [ 90%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_only_known_labels PASSED [ 92%]
+tests_ai_code_only/test_validators.py::test_password_strength_non_string_raises_type_error[None] PASSED [ 94%]
+tests_ai_code_only/test_validators.py::test_password_strength_non_string_raises_type_error[12345678] PASSED [ 96%]
+tests_ai_code_only/test_validators.py::test_password_strength_non_string_raises_type_error[3.14] PASSED [ 98%]
+tests_ai_code_only/test_validators.py::test_password_strength_non_string_raises_type_error[bad_input3] FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_is_valid_email_accepts[a@b] _______________________
+
+email = 'a@b'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "user@example.com",
+            "first.last@example.org",
+            "a@b",                      # хамгийн богино "хүчинтэй" хэлбэр (модуль зөвхөн "@"-г шалгадаг)
+            "@",                        # зөвхөн "@" тэмдэгт
+            "user@sub.test.com",        # "@test.com"-оор төгсөхгүй
+            "user@mytest.com",          # "@test.com"-тай төстэй боловч өөр домэйн
+            "user@test.com.mn",         # "@test.com"-оор төгсөөгүй
+            "user@TEST.COM",            # том жижиг үсгийг ялгадаг тул хориглогдоогүй
+            "user@test.co",
+            "test.com@example.com",
+            "user@@example.com",        # давхар "@" нь одоогийн логикоор хүлээн зөвшөөрөгдөнө
+        ],
+    )
+    def test_is_valid_email_accepts(email):
+>       assert validators.is_valid_email(email) is True
+E       AssertionError: assert False is True
+E        +  where False = <function is_valid_email at 0x10acf4eb0>('a@b')
+E        +    where <function is_valid_email at 0x10acf4eb0> = validators.is_valid_email
+
+tests_ai_code_only/test_validators.py:28: AssertionError
+________________________ test_is_valid_email_accepts[@] ________________________
+
+email = '@'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "user@example.com",
+            "first.last@example.org",
+            "a@b",                      # хамгийн богино "хүчинтэй" хэлбэр (модуль зөвхөн "@"-г шалгадаг)
+            "@",                        # зөвхөн "@" тэмдэгт
+            "user@sub.test.com",        # "@test.com"-оор төгсөхгүй
+            "user@mytest.com",          # "@test.com"-тай төстэй боловч өөр домэйн
+            "user@test.com.mn",         # "@test.com"-оор төгсөөгүй
+            "user@TEST.COM",            # том жижиг үсгийг ялгадаг тул хориглогдоогүй
+            "user@test.co",
+            "test.com@example.com",
+            "user@@example.com",        # давхар "@" нь одоогийн логикоор хүлээн зөвшөөрөгдөнө
+        ],
+    )
+    def test_is_valid_email_accepts(email):
+>       assert validators.is_valid_email(email) is True
+E       AssertionError: assert False is True
+E        +  where False = <function is_valid_email at 0x10acf4eb0>('@')
+E        +    where <function is_valid_email at 0x10acf4eb0> = validators.is_valid_email
+
+tests_ai_code_only/test_validators.py:28: AssertionError
+________________ test_is_valid_email_accepts[user@@example.com] ________________
+
+email = 'user@@example.com'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "user@example.com",
+            "first.last@example.org",
+            "a@b",                      # хамгийн богино "хүчинтэй" хэлбэр (модуль зөвхөн "@"-г шалгадаг)
+            "@",                        # зөвхөн "@" тэмдэгт
+            "user@sub.test.com",        # "@test.com"-оор төгсөхгүй
+            "user@mytest.com",          # "@test.com"-тай төстэй боловч өөр домэйн
+            "user@test.com.mn",         # "@test.com"-оор төгсөөгүй
+            "user@TEST.COM",            # том жижиг үсгийг ялгадаг тул хориглогдоогүй
+            "user@test.co",
+            "test.com@example.com",
+            "user@@example.com",        # давхар "@" нь одоогийн логикоор хүлээн зөвшөөрөгдөнө
+        ],
+    )
+    def test_is_valid_email_accepts(email):
+>       assert validators.is_valid_email(email) is True
+E       AssertionError: assert False is True
+E        +  where False = <function is_valid_email at 0x10acf4eb0>('user@@example.com')
+E        +    where <function is_valid_email at 0x10acf4eb0> = validators.is_valid_email
+
+tests_ai_code_only/test_validators.py:28: AssertionError
+_________ test_is_valid_email_non_string_raises_type_error[bad_input3] _________
+
+bad_input = ['a@b.com']
+
+    @pytest.mark.parametrize("bad_input", [None, 123, 4.5, ["a@b.com"], b"a@b.com"])
+    def test_is_valid_email_non_string_raises_type_error(bad_input):
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests_ai_code_only/test_validators.py:59: Failed
+_______ test_password_strength_non_string_raises_type_error[bad_input3] ________
+
+bad_input = ['password1']
+
+    @pytest.mark.parametrize("bad_input", [None, 12345678, 3.14, ["password1"]])
+    def test_password_strength_non_string_raises_type_error(bad_input):
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+tests_ai_code_only/test_validators.py:125: Failed
+=========================== short test summary info ============================
+FAILED tests_ai_code_only/test_validators.py::test_is_valid_email_accepts[a@b]
+FAILED tests_ai_code_only/test_validators.py::test_is_valid_email_accepts[@]
+FAILED tests_ai_code_only/test_validators.py::test_is_valid_email_accepts[user@@example.com]
+FAILED tests_ai_code_only/test_validators.py::test_is_valid_email_non_string_raises_type_error[bad_input3]
+FAILED tests_ai_code_only/test_validators.py::test_password_strength_non_string_raises_type_error[bad_input3]
+========================= 5 failed, 45 passed in 0.03s =========================

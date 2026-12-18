@@ -1,0 +1,83 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /Users/macbook/Documents/csa313/lab14-ai-qa/venv/bin/python3
+rootdir: /private/tmp/co14
+collecting ... collected 50 items
+
+test_validators.py::test_is_valid_email_accepts[user@example.com] PASSED [  2%]
+test_validators.py::test_is_valid_email_accepts[first.last@example.org] PASSED [  4%]
+test_validators.py::test_is_valid_email_accepts[a@b] PASSED              [  6%]
+test_validators.py::test_is_valid_email_accepts[@] PASSED                [  8%]
+test_validators.py::test_is_valid_email_accepts[user@sub.test.com] PASSED [ 10%]
+test_validators.py::test_is_valid_email_accepts[user@mytest.com] PASSED  [ 12%]
+test_validators.py::test_is_valid_email_accepts[user@test.com.mn] PASSED [ 14%]
+test_validators.py::test_is_valid_email_accepts[user@TEST.COM] PASSED    [ 16%]
+test_validators.py::test_is_valid_email_accepts[user@test.co] PASSED     [ 18%]
+test_validators.py::test_is_valid_email_accepts[test.com@example.com] PASSED [ 20%]
+test_validators.py::test_is_valid_email_accepts[user@@example.com] PASSED [ 22%]
+test_validators.py::test_is_valid_email_rejects[] PASSED                 [ 24%]
+test_validators.py::test_is_valid_email_rejects[userexample.com] PASSED  [ 26%]
+test_validators.py::test_is_valid_email_rejects[plain text] PASSED       [ 28%]
+test_validators.py::test_is_valid_email_rejects[ ] PASSED                [ 30%]
+test_validators.py::test_is_valid_email_rejects[user@test.com] PASSED    [ 32%]
+test_validators.py::test_is_valid_email_rejects[@test.com] PASSED        [ 34%]
+test_validators.py::test_is_valid_email_rejects[a@b@test.com] PASSED     [ 36%]
+test_validators.py::test_is_valid_email_blocked_domain_is_case_sensitive PASSED [ 38%]
+test_validators.py::test_is_valid_email_trailing_whitespace_bypasses_domain_check PASSED [ 40%]
+test_validators.py::test_is_valid_email_non_string_raises_type_error[None] PASSED [ 42%]
+test_validators.py::test_is_valid_email_non_string_raises_type_error[123] PASSED [ 44%]
+test_validators.py::test_is_valid_email_non_string_raises_type_error[4.5] PASSED [ 46%]
+test_validators.py::test_is_valid_email_non_string_raises_type_error[bad_input3] FAILED [ 48%]
+test_validators.py::test_is_valid_email_non_string_raises_type_error[a@b.com] PASSED [ 50%]
+test_validators.py::test_password_strength_weak_when_shorter_than_8[] PASSED [ 52%]
+test_validators.py::test_password_strength_weak_when_shorter_than_8[a] PASSED [ 54%]
+test_validators.py::test_password_strength_weak_when_shorter_than_8[1234567] PASSED [ 56%]
+test_validators.py::test_password_strength_weak_when_shorter_than_8[abc123] PASSED [ 58%]
+test_validators.py::test_password_strength_weak_when_shorter_than_8[Ab1!xyz] PASSED [ 60%]
+test_validators.py::test_password_strength_weak_when_shorter_than_8[       ] PASSED [ 62%]
+test_validators.py::test_password_strength_medium_when_single_character_class[abcdefgh] PASSED [ 64%]
+test_validators.py::test_password_strength_medium_when_single_character_class[12345678] PASSED [ 66%]
+test_validators.py::test_password_strength_medium_when_single_character_class[abcdefghijklmnop] PASSED [ 68%]
+test_validators.py::test_password_strength_medium_when_single_character_class[1234567890123] PASSED [ 70%]
+test_validators.py::test_password_strength_medium_when_single_character_class[!@#$%^&*] PASSED [ 72%]
+test_validators.py::test_password_strength_medium_when_single_character_class[        ] PASSED [ 74%]
+test_validators.py::test_password_strength_medium_when_single_character_class[ABCD EFGH] PASSED [ 76%]
+test_validators.py::test_password_strength_strong_with_letters_and_digits[abcdefg1] PASSED [ 78%]
+test_validators.py::test_password_strength_strong_with_letters_and_digits[1abcdefg] PASSED [ 80%]
+test_validators.py::test_password_strength_strong_with_letters_and_digits[Password123] PASSED [ 82%]
+test_validators.py::test_password_strength_strong_with_letters_and_digits[pass word 1] PASSED [ 84%]
+test_validators.py::test_password_strength_strong_with_letters_and_digits[abc12345!@#] PASSED [ 86%]
+test_validators.py::test_password_strength_strong_with_letters_and_digits[\u043f\u0430\u0440\u043e\u043b\u044c12] PASSED [ 88%]
+test_validators.py::test_password_strength_length_boundary PASSED        [ 90%]
+test_validators.py::test_password_strength_returns_only_known_labels PASSED [ 92%]
+test_validators.py::test_password_strength_non_string_raises_type_error[None] PASSED [ 94%]
+test_validators.py::test_password_strength_non_string_raises_type_error[12345678] PASSED [ 96%]
+test_validators.py::test_password_strength_non_string_raises_type_error[3.14] PASSED [ 98%]
+test_validators.py::test_password_strength_non_string_raises_type_error[bad_input3] FAILED [100%]
+
+=================================== FAILURES ===================================
+_________ test_is_valid_email_non_string_raises_type_error[bad_input3] _________
+
+bad_input = ['a@b.com']
+
+    @pytest.mark.parametrize("bad_input", [None, 123, 4.5, ["a@b.com"], b"a@b.com"])
+    def test_is_valid_email_non_string_raises_type_error(bad_input):
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+test_validators.py:59: Failed
+_______ test_password_strength_non_string_raises_type_error[bad_input3] ________
+
+bad_input = ['password1']
+
+    @pytest.mark.parametrize("bad_input", [None, 12345678, 3.14, ["password1"]])
+    def test_password_strength_non_string_raises_type_error(bad_input):
+>       with pytest.raises(TypeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE TypeError
+
+test_validators.py:125: Failed
+=========================== short test summary info ============================
+FAILED test_validators.py::test_is_valid_email_non_string_raises_type_error[bad_input3]
+FAILED test_validators.py::test_password_strength_non_string_raises_type_error[bad_input3]
+========================= 2 failed, 48 passed in 0.03s =========================

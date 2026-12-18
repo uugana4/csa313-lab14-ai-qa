@@ -19,3 +19,22 @@
 
 - AI-ийн өгсөн Python кодыг (хэрэглэгч зөвхөн код paste хийсэн) өөрчлөхгүй `tests_ai/test_validators.py`-д хадгалсан. Кодын дараах тайлбар текст paste-д ороогүй.
 - AI тестийн файлын docstring-д `is_valid_email`-ийн 3 зөрүүг (олон '@', домэйны цэг, хоосон local хэсэг) нэр заан тэмдэглэсэн, `password_strength` спецтэй таарна гэж бичсэн. Энэ нь AI-ийн мэдэгдэл, бодит үр дүнг `results/pytest-ai-before.txt`-ээс шалгана.
+
+## 2б. Зөвхөн код (docstring-гүй) туршилт
+
+- **AI:** Claude (Anthropic), Claude Desktop апп
+- **Загвар:** Sonnet 5.5
+- **Огноо, цаг:** 2026-12-18, ойролцоогоор 10:00 (+08:00)
+- **Орчин:** шинэ чат (2а-аас өөр), файл/хавтсанд хандах эрхгүй. Оролт нь Starter commit (`229334c`)-ийн ЗАСААГҮЙ validators.py-аас docstring-ийг (спецификаци) хассан хувилбар.
+
+### Prompt
+
+```
+Энэ Python модульд орчин үеийн pytest тестүүд бич: зааг утгууд, алдааны замууд, parametrize ашигла. Хариуд зөвхөн нэг файлын (test_validators.py) Python код өг, `import validators` ашигла.
+```
+
+(2а-аас ялгаа: «Спецификаци нь docstring-д бий», «код спецификациас зөрвөл тестийг спецификацийн дагуу бич» гэсэн заалт байхгүй.) Дараа нь docstring-гүй кодыг paste хийсэн.
+
+### Үр дүн
+
+AI-ийн өгсөн код өөрчлөгдөөгүй `tests_ai_code_only/test_validators.py`-д хадгалагдсан. Энэ хавтас `pyproject.toml`-ийн `testpaths`-д ороогүй тул эцсийн `pytest`-д орохгүй. Ажиллуулалт: `results/pytest-ai-code-only.txt` (анхны, засаагүй кодод), `results/pytest-ai-code-only-fixed.txt` (зассан validators.py-д).
