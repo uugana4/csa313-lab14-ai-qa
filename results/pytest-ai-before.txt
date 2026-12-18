@@ -81,7 +81,7 @@ tests_ai/test_validators.py::TestPasswordBoundariesAndErrors::test_non_string_in
 =================================== FAILURES ===================================
 _ TestIsValidEmailRule1ExactlyOneAt.test_wrong_number_of_at_rejected[a@@b.co] __
 
-self = <tests_ai.test_validators.TestIsValidEmailRule1ExactlyOneAt object at 0x109518180>
+self = <tests_ai.test_validators.TestIsValidEmailRule1ExactlyOneAt object at 0x10918c180>
 email = 'a@@b.co'
 
     @pytest.mark.parametrize(
@@ -99,13 +99,13 @@ email = 'a@@b.co'
     def test_wrong_number_of_at_rejected(self, email):
 >       assert validators.is_valid_email(email) is False
 E       AssertionError: assert True is False
-E        +  where True = <function is_valid_email at 0x1094e5380>('a@@b.co')
-E        +    where <function is_valid_email at 0x1094e5380> = validators.is_valid_email
+E        +  where True = <function is_valid_email at 0x1091650c0>('a@@b.co')
+E        +    where <function is_valid_email at 0x1091650c0> = validators.is_valid_email
 
 tests_ai/test_validators.py:54: AssertionError
 _ TestIsValidEmailRule1ExactlyOneAt.test_wrong_number_of_at_rejected[a@b@c.co] _
 
-self = <tests_ai.test_validators.TestIsValidEmailRule1ExactlyOneAt object at 0x1094adc70>
+self = <tests_ai.test_validators.TestIsValidEmailRule1ExactlyOneAt object at 0x10912dc70>
 email = 'a@b@c.co'
 
     @pytest.mark.parametrize(
@@ -123,13 +123,13 @@ email = 'a@b@c.co'
     def test_wrong_number_of_at_rejected(self, email):
 >       assert validators.is_valid_email(email) is False
 E       AssertionError: assert True is False
-E        +  where True = <function is_valid_email at 0x1094e5380>('a@b@c.co')
-E        +    where <function is_valid_email at 0x1094e5380> = validators.is_valid_email
+E        +  where True = <function is_valid_email at 0x1091650c0>('a@b@c.co')
+E        +    where <function is_valid_email at 0x1091650c0> = validators.is_valid_email
 
 tests_ai/test_validators.py:54: AssertionError
 _ TestIsValidEmailRule1ExactlyOneAt.test_wrong_number_of_at_rejected[a@b.co@c.co] _
 
-self = <tests_ai.test_validators.TestIsValidEmailRule1ExactlyOneAt object at 0x109467790>
+self = <tests_ai.test_validators.TestIsValidEmailRule1ExactlyOneAt object at 0x1090e3790>
 email = 'a@b.co@c.co'
 
     @pytest.mark.parametrize(
@@ -147,13 +147,13 @@ email = 'a@b.co@c.co'
     def test_wrong_number_of_at_rejected(self, email):
 >       assert validators.is_valid_email(email) is False
 E       AssertionError: assert True is False
-E        +  where True = <function is_valid_email at 0x1094e5380>('a@b.co@c.co')
-E        +    where <function is_valid_email at 0x1094e5380> = validators.is_valid_email
+E        +  where True = <function is_valid_email at 0x1091650c0>('a@b.co@c.co')
+E        +    where <function is_valid_email at 0x1091650c0> = validators.is_valid_email
 
 tests_ai/test_validators.py:54: AssertionError
 __ TestIsValidEmailRule1ExactlyOneAt.test_wrong_number_of_at_rejected[@@b.co] __
 
-self = <tests_ai.test_validators.TestIsValidEmailRule1ExactlyOneAt object at 0x1094678a0>
+self = <tests_ai.test_validators.TestIsValidEmailRule1ExactlyOneAt object at 0x1090e38a0>
 email = '@@b.co'
 
     @pytest.mark.parametrize(
@@ -171,13 +171,13 @@ email = '@@b.co'
     def test_wrong_number_of_at_rejected(self, email):
 >       assert validators.is_valid_email(email) is False
 E       AssertionError: assert True is False
-E        +  where True = <function is_valid_email at 0x1094e5380>('@@b.co')
-E        +    where <function is_valid_email at 0x1094e5380> = validators.is_valid_email
+E        +  where True = <function is_valid_email at 0x1091650c0>('@@b.co')
+E        +    where <function is_valid_email at 0x1091650c0> = validators.is_valid_email
 
 tests_ai/test_validators.py:54: AssertionError
 ____ TestIsValidEmailRule2DotInDomain.test_domain_without_dot_rejected[a@b] ____
 
-self = <tests_ai.test_validators.TestIsValidEmailRule2DotInDomain object at 0x109492ad0>
+self = <tests_ai.test_validators.TestIsValidEmailRule2DotInDomain object at 0x109112990>
 email = 'a@b'
 
     @pytest.mark.parametrize(
@@ -193,13 +193,13 @@ email = 'a@b'
     def test_domain_without_dot_rejected(self, email):
 >       assert validators.is_valid_email(email) is False
 E       AssertionError: assert True is False
-E        +  where True = <function is_valid_email at 0x1094e5380>('a@b')
-E        +    where <function is_valid_email at 0x1094e5380> = validators.is_valid_email
+E        +  where True = <function is_valid_email at 0x1091650c0>('a@b')
+E        +    where <function is_valid_email at 0x1091650c0> = validators.is_valid_email
 
 tests_ai/test_validators.py:71: AssertionError
 _ TestIsValidEmailRule2DotInDomain.test_domain_without_dot_rejected[user@localhost] _
 
-self = <tests_ai.test_validators.TestIsValidEmailRule2DotInDomain object at 0x109492c10>
+self = <tests_ai.test_validators.TestIsValidEmailRule2DotInDomain object at 0x109112ad0>
 email = 'user@localhost'
 
     @pytest.mark.parametrize(
@@ -215,13 +215,13 @@ email = 'user@localhost'
     def test_domain_without_dot_rejected(self, email):
 >       assert validators.is_valid_email(email) is False
 E       AssertionError: assert True is False
-E        +  where True = <function is_valid_email at 0x1094e5380>('user@localhost')
-E        +    where <function is_valid_email at 0x1094e5380> = validators.is_valid_email
+E        +  where True = <function is_valid_email at 0x1091650c0>('user@localhost')
+E        +    where <function is_valid_email at 0x1091650c0> = validators.is_valid_email
 
 tests_ai/test_validators.py:71: AssertionError
 ___ TestIsValidEmailRule2DotInDomain.test_domain_without_dot_rejected[a.b@c] ___
 
-self = <tests_ai.test_validators.TestIsValidEmailRule2DotInDomain object at 0x1095182b0>
+self = <tests_ai.test_validators.TestIsValidEmailRule2DotInDomain object at 0x10918c2b0>
 email = 'a.b@c'
 
     @pytest.mark.parametrize(
@@ -237,13 +237,13 @@ email = 'a.b@c'
     def test_domain_without_dot_rejected(self, email):
 >       assert validators.is_valid_email(email) is False
 E       AssertionError: assert True is False
-E        +  where True = <function is_valid_email at 0x1094e5380>('a.b@c')
-E        +    where <function is_valid_email at 0x1094e5380> = validators.is_valid_email
+E        +  where True = <function is_valid_email at 0x1091650c0>('a.b@c')
+E        +    where <function is_valid_email at 0x1091650c0> = validators.is_valid_email
 
 tests_ai/test_validators.py:71: AssertionError
 _ TestIsValidEmailRule2DotInDomain.test_domain_without_dot_rejected[first.last@domain] _
 
-self = <tests_ai.test_validators.TestIsValidEmailRule2DotInDomain object at 0x1095183e0>
+self = <tests_ai.test_validators.TestIsValidEmailRule2DotInDomain object at 0x10918c3e0>
 email = 'first.last@domain'
 
     @pytest.mark.parametrize(
@@ -259,13 +259,13 @@ email = 'first.last@domain'
     def test_domain_without_dot_rejected(self, email):
 >       assert validators.is_valid_email(email) is False
 E       AssertionError: assert True is False
-E        +  where True = <function is_valid_email at 0x1094e5380>('first.last@domain')
-E        +    where <function is_valid_email at 0x1094e5380> = validators.is_valid_email
+E        +  where True = <function is_valid_email at 0x1091650c0>('first.last@domain')
+E        +    where <function is_valid_email at 0x1091650c0> = validators.is_valid_email
 
 tests_ai/test_validators.py:71: AssertionError
 ____ TestIsValidEmailRule2DotInDomain.test_domain_without_dot_rejected[a@] _____
 
-self = <tests_ai.test_validators.TestIsValidEmailRule2DotInDomain object at 0x1094adeb0>
+self = <tests_ai.test_validators.TestIsValidEmailRule2DotInDomain object at 0x10912deb0>
 email = 'a@'
 
     @pytest.mark.parametrize(
@@ -281,13 +281,13 @@ email = 'a@'
     def test_domain_without_dot_rejected(self, email):
 >       assert validators.is_valid_email(email) is False
 E       AssertionError: assert True is False
-E        +  where True = <function is_valid_email at 0x1094e5380>('a@')
-E        +    where <function is_valid_email at 0x1094e5380> = validators.is_valid_email
+E        +  where True = <function is_valid_email at 0x1091650c0>('a@')
+E        +    where <function is_valid_email at 0x1091650c0> = validators.is_valid_email
 
 tests_ai/test_validators.py:71: AssertionError
 ___ TestIsValidEmailRule3NonEmptyLocal.test_empty_local_part_rejected[@b.co] ___
 
-self = <tests_ai.test_validators.TestIsValidEmailRule3NonEmptyLocal object at 0x1094920d0>
+self = <tests_ai.test_validators.TestIsValidEmailRule3NonEmptyLocal object at 0x1091120d0>
 email = '@b.co'
 
     @pytest.mark.parametrize(
@@ -301,13 +301,13 @@ email = '@b.co'
     def test_empty_local_part_rejected(self, email):
 >       assert validators.is_valid_email(email) is False
 E       AssertionError: assert True is False
-E        +  where True = <function is_valid_email at 0x1094e5380>('@b.co')
-E        +    where <function is_valid_email at 0x1094e5380> = validators.is_valid_email
+E        +  where True = <function is_valid_email at 0x1091650c0>('@b.co')
+E        +    where <function is_valid_email at 0x1091650c0> = validators.is_valid_email
 
 tests_ai/test_validators.py:86: AssertionError
 _ TestIsValidEmailRule3NonEmptyLocal.test_empty_local_part_rejected[@example.com] _
 
-self = <tests_ai.test_validators.TestIsValidEmailRule3NonEmptyLocal object at 0x109492d50>
+self = <tests_ai.test_validators.TestIsValidEmailRule3NonEmptyLocal object at 0x109112c10>
 email = '@example.com'
 
     @pytest.mark.parametrize(
@@ -321,13 +321,13 @@ email = '@example.com'
     def test_empty_local_part_rejected(self, email):
 >       assert validators.is_valid_email(email) is False
 E       AssertionError: assert True is False
-E        +  where True = <function is_valid_email at 0x1094e5380>('@example.com')
-E        +    where <function is_valid_email at 0x1094e5380> = validators.is_valid_email
+E        +  where True = <function is_valid_email at 0x1091650c0>('@example.com')
+E        +    where <function is_valid_email at 0x1091650c0> = validators.is_valid_email
 
 tests_ai/test_validators.py:86: AssertionError
 ___ TestIsValidEmailRule3NonEmptyLocal.test_empty_local_part_rejected[@x.y] ____
 
-self = <tests_ai.test_validators.TestIsValidEmailRule3NonEmptyLocal object at 0x109518770>
+self = <tests_ai.test_validators.TestIsValidEmailRule3NonEmptyLocal object at 0x10918c770>
 email = '@x.y'
 
     @pytest.mark.parametrize(
@@ -341,13 +341,13 @@ email = '@x.y'
     def test_empty_local_part_rejected(self, email):
 >       assert validators.is_valid_email(email) is False
 E       AssertionError: assert True is False
-E        +  where True = <function is_valid_email at 0x1094e5380>('@x.y')
-E        +    where <function is_valid_email at 0x1094e5380> = validators.is_valid_email
+E        +  where True = <function is_valid_email at 0x1091650c0>('@x.y')
+E        +    where <function is_valid_email at 0x1091650c0> = validators.is_valid_email
 
 tests_ai/test_validators.py:86: AssertionError
 ____ TestIsValidEmailCombinedAndErrors.test_multiple_violations_rejected[@] ____
 
-self = <tests_ai.test_validators.TestIsValidEmailCombinedAndErrors object at 0x109518b00>
+self = <tests_ai.test_validators.TestIsValidEmailCombinedAndErrors object at 0x10918cb00>
 email = '@'
 
     @pytest.mark.parametrize(
@@ -362,13 +362,13 @@ email = '@'
     def test_multiple_violations_rejected(self, email):
 >       assert validators.is_valid_email(email) is False
 E       AssertionError: assert True is False
-E        +  where True = <function is_valid_email at 0x1094e5380>('@')
-E        +    where <function is_valid_email at 0x1094e5380> = validators.is_valid_email
+E        +  where True = <function is_valid_email at 0x1091650c0>('@')
+E        +    where <function is_valid_email at 0x1091650c0> = validators.is_valid_email
 
 tests_ai/test_validators.py:119: AssertionError
 ___ TestIsValidEmailCombinedAndErrors.test_multiple_violations_rejected[@.] ____
 
-self = <tests_ai.test_validators.TestIsValidEmailCombinedAndErrors object at 0x109518c30>
+self = <tests_ai.test_validators.TestIsValidEmailCombinedAndErrors object at 0x10918cc30>
 email = '@.'
 
     @pytest.mark.parametrize(
@@ -383,13 +383,13 @@ email = '@.'
     def test_multiple_violations_rejected(self, email):
 >       assert validators.is_valid_email(email) is False
 E       AssertionError: assert True is False
-E        +  where True = <function is_valid_email at 0x1094e5380>('@.')
-E        +    where <function is_valid_email at 0x1094e5380> = validators.is_valid_email
+E        +  where True = <function is_valid_email at 0x1091650c0>('@.')
+E        +    where <function is_valid_email at 0x1091650c0> = validators.is_valid_email
 
 tests_ai/test_validators.py:119: AssertionError
 _ TestPasswordBoundariesAndErrors.test_non_string_input_raises_type_error[bad_input3] _
 
-self = <tests_ai.test_validators.TestPasswordBoundariesAndErrors object at 0x10946a300>
+self = <tests_ai.test_validators.TestPasswordBoundariesAndErrors object at 0x1090e6300>
 bad_input = []
 
     @pytest.mark.parametrize("bad_input", [None, 12345678, 3.14, [], {}])
@@ -401,7 +401,7 @@ E       Failed: DID NOT RAISE TypeError
 tests_ai/test_validators.py:211: Failed
 _ TestPasswordBoundariesAndErrors.test_non_string_input_raises_type_error[bad_input4] _
 
-self = <tests_ai.test_validators.TestPasswordBoundariesAndErrors object at 0x10946a3f0>
+self = <tests_ai.test_validators.TestPasswordBoundariesAndErrors object at 0x1090e63f0>
 bad_input = {}
 
     @pytest.mark.parametrize("bad_input", [None, 12345678, 3.14, [], {}])
@@ -428,4 +428,4 @@ FAILED tests_ai/test_validators.py::TestIsValidEmailCombinedAndErrors::test_mult
 FAILED tests_ai/test_validators.py::TestIsValidEmailCombinedAndErrors::test_multiple_violations_rejected[@.]
 FAILED tests_ai/test_validators.py::TestPasswordBoundariesAndErrors::test_non_string_input_raises_type_error[bad_input3]
 FAILED tests_ai/test_validators.py::TestPasswordBoundariesAndErrors::test_non_string_input_raises_type_error[bad_input4]
-======================== 16 failed, 56 passed in 0.06s =========================
+======================== 16 failed, 56 passed in 0.05s =========================
