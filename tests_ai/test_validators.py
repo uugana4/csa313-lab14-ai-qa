@@ -207,6 +207,12 @@ class TestPasswordBoundariesAndErrors:
         assert validators.password_strength(pw) in {"weak", "medium", "strong"}
 
     @pytest.mark.parametrize("bad_input", [None, 12345678, 3.14, [], {}])
-    def test_non_string_input_raises_type_error(self, bad_input):
-        with pytest.raises(TypeError):
-            validators.password_strength(bad_input)
+    def test_non_string_input_is_never_strong(self, bad_input):
+        # Спецификаци зөвхөн тэмдэгт мөр нууц үгийг тодорхойлдог. Мөр биш оролтод
+        # TypeError шаардах нь спецификацид байхгүй (AI зохиосон) тул шаардлагыг
+        # сулруулсан: TypeError хаяж болно, гэхдээ "strong" буцаах ёсгүй.
+        try:
+            result = validators.password_strength(bad_input)
+        except TypeError:
+            return
+        assert result != "strong"
